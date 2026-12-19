@@ -35,11 +35,44 @@ class ClarificationResponse(BaseModel):
     session_id: str
     resolved: bool
     message: str
+
     original_question: str = ""
     final_question: Optional[str] = None
     metric: Optional[str] = None
     options: list[str] = Field(default_factory=list)
 
+    generated_sql: Optional[str] = None
+    explanation: Optional[str] = None
+
+    columns: list[str] = Field(default_factory=list)
+    rows: list[dict] = Field(default_factory=list)
+    row_count: int = 0
+
+    truncated: bool = False
+    execution_time_ms: float = 0.0
+
 class GeneratedSQL(BaseModel):
     sql_query: str
     explanation: str
+
+
+class SQLExecutionResponse(BaseModel):
+    success: bool
+    question: str
+
+    needs_clarification: bool = False
+    clarification_question: Optional[str] = None
+    clarification_options: list[str] = Field(default_factory=list)
+    session_id: Optional[str] = None
+
+    generated_sql: Optional[str] = None
+    explanation: Optional[str] = None
+
+    columns: list[str] = Field(default_factory=list)
+    rows: list[dict] = Field(default_factory=list)
+    row_count: int = 0
+
+    truncated: bool = False
+    execution_time_ms: float = 0.0
+    message: str
+

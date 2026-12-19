@@ -41,6 +41,7 @@ def execute_sql(sql_query: str) -> dict:
     if not validation["is_valid"]:
         return {
             "success": False,
+            "validated_sql": None,
             "message": validation["message"],
             "columns": [],
             "rows": [],
@@ -79,6 +80,7 @@ def execute_sql(sql_query: str) -> dict:
 
         return {
             "success": True,
+            "validated_sql": validated_sql,
             "message": "SQL query executed successfully.",
             "columns": columns,
             "rows": rows,
